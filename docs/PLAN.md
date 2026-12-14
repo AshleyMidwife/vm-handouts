@@ -241,3 +241,40 @@ EpicSmartPhraseTemplates.odt, MOMH-Letterhead1.docx, ConsentIronInfusion.pdf, BB
 - Which past-dates resource to keep
 - Whether Plautdietsch-speaking clients would read written German instead
 - Translator quotes for French and German (send one finished handout as a sample)
+
+## 7. Content gaps
+
+Topics not covered by any existing handout. Found by comparing the inventory against a typical BC midwifery course of care.
+
+**Actions:** **Write** = Vernon Midwifery handout (practice-specific or no good BC source). **Link** = find the best current BC source (HealthLinkBC, Perinatal Services BC, ImmunizeBC, Baby's Best Chance) and add a link card. **Link + summary** = link card plus a short "when to call" box written by us.
+
+### v1: safety gaps (needed before launch)
+
+| Topic | Action | Category | Visit | Notes |
+|---|---|---|---|---|
+| Safe sleep | Link + summary | After birth: baby | 38 wk, Just after birth | Highest priority gap |
+| Newborn jaundice | Link + summary | After birth: baby | Just after birth | Include when to call. Feeds the "When to call" page |
+| Preeclampsia and high blood pressure | Link + summary | Pregnancy health | 28 wk | Warning signs. Feeds the "When to call" page |
+| Bleeding in pregnancy and early pregnancy loss | Link + summary | Pregnancy health | First visit | First-trimester warning signs and support resources |
+| Newborn blood spot screening | Link | After birth: baby | 38 wk, Just after birth | BC Newborn Screening Program |
+| Hospital birth at VJH | Write | Planning your birth | 36 wk | What to bring, where to go, what happens on arrival |
+| Induction of labour | Write | Labour | 39 wk, 40 wk | Methods, what to expect, timing. Practice-specific |
+| How care works | Write | Welcome & your care | First visit | Consults, transfer of care, on-call coverage. Check what the handbook already covers first |
+
+### Later (v1.x or after)
+
+| Topic | Action | Category | Visit | Notes |
+|---|---|---|---|---|
+| Pain relief options in labour | Link + summary | Labour | 34 wk | Epidural, nitrous, opioids, non-drug options side by side |
+| Breech and ECV | Link | Labour | 36 wk | |
+| Exercise in pregnancy | Link | Pregnancy health | First visit | |
+| Alcohol, cannabis, smoking and other substances | Link | Pregnancy health | First visit | Non-judgmental tone |
+| Medications in pregnancy | Link | Pregnancy health | First visit | Generally safe over-the-counter options |
+| Iron and anemia | Link + summary | Tests & screening | 28 wk | Diet and oral iron before infusion |
+| Travel in pregnancy | Link | Pregnancy health | 20 wk | |
+| Formula feeding | Link | After birth: baby | 37 wk | Safe preparation and amounts. Equal-quality info to breastfeeding |
+| Pumping, milk storage and paced bottle feeding | Link | After birth: baby | 37 wk | |
+| Newborn care basics | Write or Link | After birth: baby | Just after birth | Cord care, bathing, diaper counts. May merge with Day One With Your Newborn |
+| Perineal care, hemorrhoids and constipation after birth | Link + summary | After birth: you | Just after birth | |
+| Circumcision | Link | After birth: baby | 38 wk | Neutral, evidence-based. Canadian Paediatric Society |
+| RSV protection for babies | Link | Vaccines | 28 wk, Just after birth | Check ImmunizeBC for the current BC program before writing anything |
