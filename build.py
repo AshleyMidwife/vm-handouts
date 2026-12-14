@@ -50,7 +50,10 @@ def read_front_matter(path):
 
 
 def new_markdown():
-    return markdown.Markdown(extensions=["admonition", "nl2br", "sane_lists", "attr_list"])
+    return markdown.Markdown(
+        extensions=["admonition", "nl2br", "sane_lists", "attr_list", "toc"],
+        extension_configs={"toc": {"toc_depth": 2, "title": None}},
+    )
 
 
 def load_pages():
@@ -239,13 +242,13 @@ def main():
     for h in handouts:
         if h["is_link"]:
             continue
-        m = re.search(r"<h2>When to call your midwife</h2>(.*?)(?=<h2>|\Z)", h["body_html"], re.S)
+        m = re.search(r"<h2[^>]*>When to call your midwife</h2>(.*?)(?=<h2|\Z)", h["body_html"], re.S)
         if not m:
             errors.append(f'{h["slug"]}: "When to call your midwife" must be a level 2 heading (##)')
             continue
         visits = sorted(h.get("visits") or [], key=visit_order.get)
         stage = stage_of[visits[0]] if visits else "anytime"
-        section = re.sub(r"<(/?)h3>", r"<\1h4>", m.group(1))  # sit under the handout's h3
+        section = re.sub(r"<(/?)h3([^>]*)>", r"<\1h4\2>", m.group(1))  # sit under the handout's h3
         groups[stage].append((visit_order.get(visits[0], 999) if visits else 999, h, section))
     if errors:
         print("Build failed:", *errors, sep="\n  ", file=sys.stderr)

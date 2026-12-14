@@ -271,3 +271,19 @@ a[href^="tel:"] {
   text-decoration: none;
   font-size: 1.1rem;
 }
+
+/* Jump-to list on long handouts */
+.toc ul {
+  list-style: none;
+  padding: 0;
+  margin-block: 0 1.5rem;
+  border-block-start: 1px solid var(--rule);
+}
+.toc li { margin: 0; border-block-end: 1px solid var(--rule); }
+.toc a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  font-weight: 600;
+  text-decoration: none;
+}
