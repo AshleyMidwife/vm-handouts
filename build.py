@@ -49,8 +49,33 @@ def read_front_matter(path):
     return meta, m.group(2)
 
 
+def new_markdown():
+    return markdown.Markdown(extensions=["admonition", "nl2br", "sane_lists", "attr_list"])
+
+
+def load_pages():
+    """Plain pages such as About, from pages/<lang>/*.md."""
+    md = new_markdown()
+    pages = []
+    for path in sorted((ROOT / "pages" / LANG).glob("*.md")):
+        meta, body = read_front_matter(path)
+        if meta is None:
+            continue
+        for key in ("title", "slug", "summary"):
+            if not meta.get(key):
+                errors.append(f"pages/{path.name}: missing '{key}'")
+        if meta.get("slug") != path.stem:
+            errors.append(f"pages/{path.name}: slug must match the file name")
+        for word in sorted({w.lower() for w in FORBIDDEN_WORDS.findall(body + str(meta))}):
+            errors.append(f"pages/{path.name}: uses the word '{word}' (see CLAUDE.md)")
+        md.reset()
+        meta["body_html"] = md.convert(body)
+        pages.append(meta)
+    return pages
+
+
 def load_handouts(strings, site):
-    md = markdown.Markdown(extensions=["admonition", "nl2br", "sane_lists", "attr_list"])
+    md = new_markdown()
     handouts = []
     for path in sorted((ROOT / "handouts" / LANG).glob("*.md")):
         meta, body = read_front_matter(path)
@@ -96,6 +121,7 @@ def page(tpl, strings, version, title, description, content):
         site_name=esc(strings["site_name"]),
         site_tagline=esc(strings["site_tagline"]),
         nav_search=esc(strings["nav_search"]),
+        nav_about=esc(strings["nav_about"]),
         skip_link=esc(strings["skip_link"]),
         disclaimer_html=strings["disclaimer_html"],
         js_strings=json.dumps(js_strings).replace("</", "<\\/"),
@@ -136,6 +162,7 @@ def main():
     site = yaml.safe_load((ROOT / "data" / "site.yml").read_text(encoding="utf-8"))
     tpl = Template((ROOT / "templates" / "base.html").read_text(encoding="utf-8"))
     handouts = load_handouts(strings, site)
+    plain_pages = load_pages()
 
     slugs = [h["slug"] for h in handouts]
     for s in {s for s in slugs if slugs.count(s) > 1}:
@@ -180,6 +207,12 @@ def main():
         write(f'{h["slug"]}/index.html', page(tpl, strings, version, h["title"], h["summary"], content))
         pages.append(f'/{h["slug"]}/')
 
+    # Plain pages (About)
+    for p in plain_pages:
+        content = f'<article class="handout"><h1>{esc(p["title"])}</h1>{p["body_html"]}</article>'
+        write(f'{p["slug"]}/index.html', page(tpl, strings, version, p["title"], p["summary"], content))
+        pages.append(f'/{p["slug"]}/')
+
     # Visit and topic pages (only those with handouts), and the home lists
     home_lists = {}
     for kind, heading_key in (("visits", "visit_heading"), ("topics", "topic_heading")):
@@ -220,7 +253,7 @@ def main():
     content = (
         f'<h1>{esc(strings["when_title"])}</h1>'
         f'<p class="emergency-banner">{esc(strings["when_emergency"])}</p>'
-        f'<p>{esc(strings["when_intro"])}</p>'
+        f'<p>{esc(strings["when_intro"])} <a href="/about/">{esc(strings["when_how_to_page"])}</a></p>'
     )
     for stage, items in groups.items():
         if not items:
