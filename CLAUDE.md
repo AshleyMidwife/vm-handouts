@@ -12,8 +12,11 @@ No client data, no logins, no analytics. Content is general education only.
 - If a task would add anything interactive beyond navigation and search, stop and ask first.
 
 ## Stack
-- Vanilla HTML/CSS/JS. No frameworks, no build step.
+- Vanilla HTML/CSS/JS. No frameworks.
 - Handouts in Markdown with front matter, in language folders: `handouts/en/<slug>.md`
+- A Python build script (`build.py`) turns the Markdown into ready-made HTML pages plus a search index, in `_site/`. Never commit `_site/`. Keep dependencies to `markdown` and `PyYAML`, pinned in `requirements.txt`.
+- GitHub Actions on the GitHub mirror runs the build on every push to main and deploys `_site/` to GitHub Pages.
+- Search runs in the browser against the prebuilt index, so it works offline.
 - Interface text in `strings/<lang>.json`, never hard-coded in HTML
 - Noto Sans font family, loading only the scripts a page needs
 - CSS uses logical properties (`margin-inline-start`, `text-align: start`), never `left`/`right`, so right-to-left languages work
@@ -51,4 +54,4 @@ source_version: 1   # bump when English content changes; translations compare ag
 - Test at 375px wide before calling anything done.
 - Teal brand colour, large tap targets, body text 16px minimum.
 - The repo lives on Forgejo at git.floppy.men (remote "origin", HTTPS). Forgejo will push-mirror main to GitHub later, and GitHub Pages serves the site. Never push to GitHub directly.
-- Live site: https://learn.vernonmidwifery.com (GitHub Pages custom domain, set by the CNAME file in the repo root. Never delete it.)
+- Live site: https://learn.vernonmidwifery.com (GitHub Pages custom domain, set by the CNAME file in the repo root. Never delete it.) Deploys from GitHub Actions ignore the CNAME file, so the domain must also be set in the GitHub Pages settings.
