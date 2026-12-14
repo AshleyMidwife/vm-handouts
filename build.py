@@ -186,7 +186,6 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT / "static")
-    shutil.copy(ROOT / "CNAME", OUT / "CNAME")
     pages = ["/"]
 
     def by(kind, key):

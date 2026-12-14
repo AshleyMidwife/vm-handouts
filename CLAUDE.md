@@ -55,4 +55,5 @@ source_version: 1   # bump when English content changes; translations compare ag
 - Test at 375px wide before calling anything done.
 - Teal brand colour, large tap targets, body text 16px minimum.
 - The repo lives on Forgejo at git.floppy.men (remote "origin", HTTPS). Forgejo will push-mirror main to GitHub later, and GitHub Pages serves the site. Never push to GitHub directly.
-- Live site: https://learn.vernonmidwifery.com (GitHub Pages custom domain, set by the CNAME file in the repo root. Never delete it.) Deploys from GitHub Actions ignore the CNAME file, so the domain must also be set in the GitHub Pages settings.
+- Actions are disabled on Forgejo. `.github/workflows/pages.yml` only runs on GitHub.
+- Live site: https://learn.vernonmidwifery.com. The custom domain is configured in the GitHub repo's Pages settings, not in a file. Deploys come from GitHub Actions, which ignore CNAME files, so don't add one.
