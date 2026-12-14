@@ -27,3 +27,9 @@ visits:
   - after-birth
   - 3wk-pp
   - 6wk-pp
+# Groups for the When to call page, in order. A handout goes in the group of
+# its earliest visit. Handouts with no visit go in "anytime" at the end.
+stages:
+  pregnancy: [first, 15wk, 20wk, 25wk, 28wk, 31wk, 34wk, 36wk]
+  term: [37wk, 38wk, 39wk, 40wk, 41wk]
+  after-birth: [after-birth, 3wk-pp, 6wk-pp]

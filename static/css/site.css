@@ -194,6 +194,34 @@ ul ul { margin-block: 0.4rem 0; }
 .admonition.urgent { background: var(--amber-tint); border-color: var(--amber); }
 .admonition.urgent .admonition-title { color: var(--amber); }
 
+/* When to call */
+.when-link {
+  display: block;
+  margin-block-end: 1.25rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  border-inline-start: 6px solid var(--red);
+  background: var(--red-tint);
+  text-decoration: none;
+  color: var(--ink);
+}
+.when-link .card-title { display: block; color: var(--red); font-weight: 700; font-size: 1.1rem; }
+.when-link .card-summary { display: block; }
+.emergency-banner {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.stage > h2 {
+  padding-block-end: 0.3rem;
+  border-block-end: 2px solid var(--teal);
+}
+.stage h3 { margin-block-start: 1.5rem; }
+.stage h4 { font-size: 1rem; margin-block: 1rem 0.4rem; color: var(--teal-dark); }
+
 /* Search */
 .search label { display: block; font-weight: 600; margin-block-end: 0.4rem; }
 .search input {
