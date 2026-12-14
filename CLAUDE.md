@@ -1,0 +1,52 @@
+# Vernon Midwifery Handouts
+
+Read `docs/PLAN.md` before starting any task. It has the scope, content map and content inventory.
+
+## What this is
+Mobile-first PWA holding client education handouts for Vernon Midwifery. Static site on GitHub Pages.
+No client data, no logins, no analytics. Content is general education only.
+
+## Medical device boundary (do not cross)
+- Every reader sees the same content. No symptom checkers, calculators, triage or personalized advice.
+- Call it "client education." Never use "assess," "diagnose" or "decide" in names, descriptions, the manifest or page text.
+- If a task would add anything interactive beyond navigation and search, stop and ask first.
+
+## Stack
+- Vanilla HTML/CSS/JS. No frameworks, no build step.
+- Handouts in Markdown with front matter, in language folders: `handouts/en/<slug>.md`
+- Interface text in `strings/<lang>.json`, never hard-coded in HTML
+- Noto Sans font family, loading only the scripts a page needs
+- CSS uses logical properties (`margin-inline-start`, `text-align: start`), never `left`/`right`, so right-to-left languages work
+- Service worker for offline use. Bump the cache version on every content change.
+
+## Navigation
+- Home page has a By visit / By topic toggle. Remember the choice in localStorage (wrapped in try/catch) and accept `?view=visit` or `?view=topic` in the URL.
+- Short, stable URLs for every handout and visit page. They get printed on QR codes and NFC tags, so never rename a slug without a redirect.
+
+## Handout front matter
+```yaml
+title: Early labour coping
+slug: early-labour
+topics: [labour]
+visits: [37wk]
+last_reviewed: 2026-12-14
+source_version: 1   # bump when English content changes; translations compare against it
+```
+
+## Content rules
+- Evidence-based only. Flag homeopathy, herbal remedies, tinctures, essential oils, supplements without evidence, and chiropractic or acupuncture claims. Never add them.
+- Plain language, short sentences, concrete numbers and steps. Avoid frequent em dashes.
+- Every handout ends with "When to call your midwife" and the disclaimer.
+- Other publishers' handouts are link cards only (title, publisher, one-line summary, URL). Never copy their text into the app.
+- Prefer BC sources (HealthLinkBC, ImmunizeBC, Perinatal Services BC) over Alberta ones.
+
+## Translations (v2, but build for them now)
+- English is the source of truth.
+- Translations only publish after human review.
+- Missing translation: show English with a note, never a blank page.
+- Outdated translation (lower `source_version` than English): show an "older version" flag.
+
+## Workflow
+- Feature branch per task. Never commit straight to main.
+- Test at 375px wide before calling anything done.
+- Teal brand colour, large tap targets, body text 16px minimum.
