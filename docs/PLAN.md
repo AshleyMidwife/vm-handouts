@@ -134,7 +134,7 @@ Visit assignments for these are a first guess. Confirm.
 | Handout | Action | Notes | Topic | Visit |
 |---|---|---|---|---|
 | Welcome Letter | Rewrite | Vernon Midwifery version (PDF only, no Word file) | Welcome | First visit |
-| Client Handbook | Rewrite | Replace with current VM handbook (`Handbook.odt`?). Update "traditionally holistic" intro | Welcome | First visit |
+| Client Handbook | Rewrite | Replace with current VM handbook (`Handbook.odt`?). Update "traditionally holistic" intro. Add a note that "breastfeeding" in our documents is shorthand for breast/chestfeeding | Welcome | First visit |
 | When to Page | Edit | VM paging process. Feeds the "When to call" page | Welcome | First visit, 36 wk |
 | Emergency Procedures | Edit | | Welcome | 36 wk |
 | Nutrition in Pregnancy | Edit | | Pregnancy health | First visit |

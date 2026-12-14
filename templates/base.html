@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="$lang" dir="$dir">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$page_title</title>
+<meta name="description" content="$description">
+<meta name="theme-color" content="#006D77">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/site.css?v=$version">
+</head>
+<body>
+<a class="skip" href="#main">$skip_link</a>
+<header class="site-header">
+  <a class="brand" href="/">$site_name <span class="tagline">$site_tagline</span></a>
+  <a class="header-link" href="/search/">$nav_search</a>
+</header>
+<main id="main">
+$content
+</main>
+<footer class="site-footer">
+  <p class="disclaimer">$disclaimer_html</p>
+</footer>
+<script type="application/json" id="strings">$js_strings</script>
+<script src="/static/js/app.js?v=$version" defer></script>
+</body>
+</html>

@@ -39,6 +39,7 @@ source_version: 1   # bump when English content changes; translations compare ag
 ## Content rules
 - Evidence-based only. Flag homeopathy, herbal remedies, tinctures, essential oils, supplements without evidence, and chiropractic or acupuncture claims. Never add them.
 - Plain language, short sentences, concrete numbers and steps. Avoid frequent em dashes.
+- Gender-neutral language everywhere: "you," "parent," "pregnant person," never "women" or "mother." One exception: keep "breastfeeding" for simplicity. The Client Handbook explains that it is shorthand for breast/chestfeeding.
 - Every handout ends with "When to call your midwife" and the disclaimer.
 - Other publishers' handouts are link cards only (title, publisher, one-line summary, URL). Never copy their text into the app.
 - Prefer BC sources (HealthLinkBC, ImmunizeBC, Perinatal Services BC) over Alberta ones.

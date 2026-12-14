@@ -1,0 +1,29 @@
+# Order of topics and visits on the home page. Labels live in strings/<lang>.json.
+# Ids appear in URLs (/topic/<id>/, /visit/<id>/), so never rename one without a redirect.
+topics:
+  - welcome
+  - pregnancy-health
+  - tests
+  - vaccines
+  - planning
+  - labour
+  - after-birth-you
+  - after-birth-baby
+  - resources
+visits:
+  - first
+  - 15wk
+  - 20wk
+  - 25wk
+  - 28wk
+  - 31wk
+  - 34wk
+  - 36wk
+  - 37wk
+  - 38wk
+  - 39wk
+  - 40wk
+  - 41wk
+  - after-birth
+  - 3wk-pp
+  - 6wk-pp

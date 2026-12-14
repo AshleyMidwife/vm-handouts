@@ -1,0 +1,220 @@
+/* Vernon Midwifery client education.
+   Logical properties only (inline/block, start/end) so right-to-left languages work. */
+
+/* Noto Sans, self-hosted (SIL Open Font License, see static/fonts/OFL.txt).
+   Browsers only download a file when the page uses characters in its range.
+   Add other scripts (Arabic, Gurmukhi...) the same way when translations arrive. */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/static/fonts/noto-sans-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/static/fonts/noto-sans-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --teal: #006d77;
+  --teal-dark: #004e56;
+  --teal-tint: #e5f1f2;
+  --ink: #26332f;
+  --grey: #5f6b68;
+  --rule: #c6d8da;
+  --red: #a4271c;
+  --red-tint: #fbebe9;
+  --amber: #7a5000;
+  --amber-tint: #fff3dc;
+  --tap: 3rem; /* 48px minimum tap target */
+  --radius: 0.5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 112.5%; /* 18px body text */
+  line-height: 1.55;
+  color: var(--ink);
+  background: #fff;
+  -webkit-text-size-adjust: 100%;
+}
+
+body { margin: 0; }
+
+main, .site-footer {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+main { padding-block: 1rem 2rem; }
+
+a { color: var(--teal-dark); text-underline-offset: 0.15em; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 { color: var(--teal-dark); line-height: 1.25; }
+h1 { font-size: 1.6rem; margin-block: 0.5rem 0.75rem; }
+h2 { font-size: 1.25rem; margin-block: 2rem 0.5rem; }
+h3 { font-size: 1.1rem; margin-block: 1.5rem 0.5rem; }
+
+p, ul, ol { margin-block: 0 1rem; }
+li { margin-block-end: 0.4rem; }
+ul ul { margin-block: 0.4rem 0; }
+
+.skip {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  inset-block-start: -10rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  z-index: 10;
+}
+.skip:focus { inset-block-start: 0.5rem; }
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--teal);
+  color: #fff;
+}
+.site-header a {
+  color: #fff;
+  text-decoration: none;
+  min-block-size: var(--tap);
+  display: inline-flex;
+  align-items: center;
+}
+.brand { font-weight: 700; flex-direction: column; align-items: flex-start !important; justify-content: center; line-height: 1.2; }
+.tagline { font-weight: 400; font-size: 0.85rem; opacity: 0.9; }
+.header-link {
+  padding-inline: 1rem;
+  border: 2px solid #fff;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+/* Home toggle */
+.view-toggle {
+  display: flex;
+  border: 2px solid var(--teal);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-block-end: 1.25rem;
+}
+.view-toggle button {
+  flex: 1;
+  min-block-size: var(--tap);
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  background: #fff;
+  color: var(--teal-dark);
+  cursor: pointer;
+}
+.view-toggle button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+.js [data-panel] > h2 { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Lists of visits and topics */
+.nav-list, .cards { list-style: none; padding: 0; margin: 0; }
+.nav-list li { margin: 0; border-block-end: 1px solid var(--rule); }
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--tap);
+  padding-block: 0.6rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav-row::after { content: "›"; font-size: 1.5rem; color: var(--teal); }
+[dir="rtl"] .nav-row::after { content: "‹"; }
+
+/* Cards */
+.cards li { margin-block-end: 0.75rem; }
+.card a {
+  display: block;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rule);
+  border-inline-start: 6px solid var(--teal);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+}
+.card-link a { border-inline-start-color: var(--grey); }
+.card-title { display: block; font-weight: 700; color: var(--teal-dark); }
+.card-meta { display: block; font-size: 0.9rem; color: var(--grey); }
+.card-summary { display: block; margin-block-start: 0.25rem; }
+.subhead { margin-block-start: 0; font-size: 1rem; color: var(--grey); font-weight: 600; }
+
+/* Handout */
+.reviewed { color: var(--grey); font-size: 0.9rem; }
+.draft {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  background: var(--amber-tint);
+  color: var(--amber);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.admonition {
+  margin-block: 1rem 1.5rem;
+  padding: 0.9rem 1rem 0.3rem;
+  border-radius: var(--radius);
+  border-inline-start: 6px solid var(--teal);
+  background: var(--teal-tint);
+}
+.admonition-title { font-weight: 700; margin-block-end: 0.5rem; }
+.admonition.emergency { background: var(--red-tint); border-color: var(--red); }
+.admonition.emergency .admonition-title { color: var(--red); }
+.admonition.urgent { background: var(--amber-tint); border-color: var(--amber); }
+.admonition.urgent .admonition-title { color: var(--amber); }
+
+/* Search */
+.search label { display: block; font-weight: 600; margin-block-end: 0.4rem; }
+.search input {
+  inline-size: 100%;
+  min-block-size: var(--tap);
+  padding-inline: 0.75rem;
+  font: inherit;
+  border: 2px solid var(--teal);
+  border-radius: var(--radius);
+}
+#search-status { color: var(--grey); margin-block: 0.75rem; }
+
+/* Footer */
+.site-footer {
+  padding-block: 1.5rem 2rem;
+  border-block-start: 1px solid var(--rule);
+  font-size: 0.95rem;
+  color: var(--grey);
+}
+
+@media print {
+  .site-header, .view-toggle, .skip { display: none; }
+  [data-panel] { display: block !important; }
+}
