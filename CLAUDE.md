@@ -50,3 +50,5 @@ source_version: 1   # bump when English content changes; translations compare ag
 - Feature branch per task. Never commit straight to main.
 - Test at 375px wide before calling anything done.
 - Teal brand colour, large tap targets, body text 16px minimum.
+- The repo lives on Forgejo at git.floppy.men (remote "origin", HTTPS). Forgejo will push-mirror main to GitHub later, and GitHub Pages serves the site. Never push to GitHub directly.
+- Live site: https://learn.vernonmidwifery.com (GitHub Pages custom domain, set by the CNAME file in the repo root. Never delete it.)
