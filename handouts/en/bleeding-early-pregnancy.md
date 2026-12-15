@@ -27,6 +27,10 @@ links:
     publisher: Butterfly Support Network
     url: https://www.butterflysupportnetwork.ca/
     note: Peer support after pregnancy and infant loss.
+  - title: Free resources and support
+    publisher: Pregnancy and Infant Loss Support Centre
+    url: https://pilsc.org/get-support/free-resources-and-faq/
+    note: Free help line, peer and professional support, and comfort boxes, by phone or online.
   - title: BC Bereavement Helpline
     publisher: BC Bereavement Helpline
     url: https://bcbh.ca/

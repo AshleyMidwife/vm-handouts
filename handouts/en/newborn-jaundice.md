@@ -19,7 +19,7 @@ sources:
   - https://www.bcwomens.ca/health-info/pregnancy-parenting/caring-for-your-newborn/jaundice-and-your-newborn
 ---
 
-Jaundice makes a baby's skin and the whites of their eyes look yellow. It is very common. About half of full-term babies get some jaundice. It usually shows up on day 2 to 4 and goes away on its own in 1 to 2 weeks.
+Jaundice makes a baby's skin and the whites of their eyes look yellow. It is quite common. About half of full-term babies get some jaundice. It usually shows up on day 2 to 4 and goes away on its own in 1 to 2 weeks.
 
 It happens because newborns have extra red blood cells, and their liver is still learning to clear a yellow substance called bilirubin. Most jaundice is mild and harmless. Very high levels can be harmful, so we watch for it.
 
