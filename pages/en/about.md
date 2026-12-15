@@ -9,10 +9,7 @@ summary: How to reach Vernon Midwifery, and what this app is for.
 !!! info "Page your midwife: 24 hours a day, 7 days a week"
     [Call 236-599-6691](tel:+12365996691){.call-button}
 
-    Follow the prompts:
-
-    - Press **1** to page Ashley
-    - Press **2** to page Devyn
+    Follow the prompts to reach your midwife.
 
     **In an emergency, call 9-1-1.**
 
