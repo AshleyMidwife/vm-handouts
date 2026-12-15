@@ -1,6 +1,9 @@
 # Runs on Forgejo only: builds the site to check that nothing is broken.
 # It publishes nothing. Publishing happens on the GitHub mirror (.github/workflows/pages.yml).
 # Because this folder exists, Forgejo ignores .github/workflows.
+#
+# The runner uses a Debian image (node:22-bookworm), where actions/setup-python
+# doesn't work, so this uses Debian's own Python instead.
 name: Build check
 
 on:
@@ -12,8 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - run: python build.py
+      - run: |
+          apt-get update -qq
+          apt-get install -y -qq python3-venv > /dev/null
+      - run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+      - run: .venv/bin/python build.py
