@@ -25,19 +25,9 @@
   "topic_heading": "Handouts on this topic",
   "skip_link": "Skip to content",
   "disclaimer_html": "This information is for general education. It is not medical advice and does not replace care from your midwife or other health care provider. If you have questions or concerns, or something here doesn't match what you've been told, contact your midwife. <strong>In an emergency, call 911.</strong>",
-  "when_title": "When to call your midwife",
   "when_link": "When to call your midwife",
-  "when_link_hint": "Warning signs from every handout",
-  "when_intro": "The warning signs from all our handouts, in one place. Tap a handout's name to read the whole handout.",
-  "when_emergency": "In an emergency, call 9-1-1.",
+  "when_link_hint": "Warning signs in pregnancy, after birth and for your baby",
   "nav_about": "About and contact",
-  "when_how_to_page": "How to page your midwife",
-  "stage": {
-    "pregnancy": "During pregnancy",
-    "term": "From 37 weeks and in labour",
-    "after-birth": "After birth",
-    "anytime": "Any time"
-  },
   "topic": {
     "welcome": "Welcome and your care",
     "pregnancy-health": "Pregnancy health",

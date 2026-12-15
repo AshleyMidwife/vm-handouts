@@ -246,38 +246,6 @@ def main():
             items.append(f'<li><a class="nav-row" href="/{label_key}/{key}/">{esc(label)}</a></li>')
         home_lists[label_key] = '<ul class="nav-list">' + "".join(items) + "</ul>"
 
-    # When to call: every handout's "When to call your midwife" section, by stage
-    stage_of = {v: stage for stage, visits in site["stages"].items() for v in visits}
-    visit_order = {v: i for i, v in enumerate(site["visits"])}
-    groups = {stage: [] for stage in list(site["stages"]) + ["anytime"]}
-    for h in handouts:
-        if h["is_link"]:
-            continue
-        m = re.search(r"<h2[^>]*>When to call your midwife</h2>(.*?)(?=<h2|\Z)", h["body_html"], re.S)
-        if not m:
-            errors.append(f'{h["slug"]}: "When to call your midwife" must be a level 2 heading (##)')
-            continue
-        visits = sorted(h.get("visits") or [], key=visit_order.get)
-        stage = stage_of[visits[0]] if visits else "anytime"
-        section = re.sub(r"<(/?)h3([^>]*)>", r"<\1h4\2>", m.group(1))  # sit under the handout's h3
-        groups[stage].append((visit_order.get(visits[0], 999) if visits else 999, h, section))
-    if errors:
-        print("Build failed:", *errors, sep="\n  ", file=sys.stderr)
-        sys.exit(1)
-    content = (
-        f'<h1>{esc(strings["when_title"])}</h1>'
-        f'<p class="emergency-banner">{esc(strings["when_emergency"])}</p>'
-        f'<p>{esc(strings["when_intro"])} <a href="/about/">{esc(strings["when_how_to_page"])}</a></p>'
-    )
-    for stage, items in groups.items():
-        if not items:
-            continue
-        content += f'<section class="stage"><h2>{esc(strings["stage"][stage])}</h2>'
-        for _, h, section in sorted(items, key=lambda x: (x[0], x[1]["title"].lower())):
-            content += f'<h3><a href="/{esc(h["slug"])}/">{esc(h["title"])}</a></h3>{section}'
-        content += "</section>"
-    write("when-to-call/index.html", page(tpl, strings, version, strings["when_title"], strings["when_link_hint"], content))
-    pages.append("/when-to-call/")
 
     # Home
     content = (
