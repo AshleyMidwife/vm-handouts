@@ -220,6 +220,11 @@ ul ul { margin-block: 0.4rem 0; }
   border-block-end: 2px solid var(--teal);
 }
 .stage h3 { margin-block-start: 1.5rem; }
+.stage h3 a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--tap);
+}
 .stage h4 { font-size: 1rem; margin-block: 1rem 0.4rem; color: var(--teal-dark); }
 
 /* Search */
