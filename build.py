@@ -105,6 +105,18 @@ def load_handouts(strings, site):
             errors.append(f"{path.name}: needs a 'When to call your midwife' section")
         for word in sorted({w.lower() for w in FORBIDDEN_WORDS.findall(body + str(meta))}):
             errors.append(f"{path.name}: uses the word '{word}' (see CLAUDE.md)")
+        # Other publishers' pages, shown as link cards before "When to call your midwife"
+        links = meta.get("links") or []
+        for i, link in enumerate(links):
+            for key in ("title", "publisher", "url", "note"):
+                if not link.get(key):
+                    errors.append(f"{path.name}: link {i + 1} is missing '{key}'")
+        if links and not is_link:
+            cards = [dict(link, is_link=True, summary=link.get("note", "")) for link in links]
+            block = f'<section class="learn-more"><h2>{esc(strings["learn_more"])}</h2>{card_list(cards, strings)}</section>'
+            body_html, n = re.subn(r"(?=<h2[^>]*>When to call your midwife</h2>)", lambda m: block, body_html, count=1)
+            if not n:
+                body_html += block
         if not meta.get("last_reviewed"):
             warnings.append(f"{path.name}: not yet reviewed")
         meta["is_link"] = is_link
