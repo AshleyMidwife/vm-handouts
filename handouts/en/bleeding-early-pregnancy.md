@@ -4,7 +4,7 @@ slug: bleeding-early-pregnancy
 summary: Spotting and bleeding in the first months, the warning signs, and where to find support after a loss.
 topics: [pregnancy-health]
 visits: [first]
-last_reviewed:
+last_reviewed: 2026-12-14
 source_version: 1
 links:
   - title: Vaginal bleeding during pregnancy
@@ -42,14 +42,16 @@ sources:
   - https://www.bcwomens.ca/health-info/pregnancy-parenting/miscarriage
 ---
 
-Spotting or bleeding in the first 3 months of pregnancy is common. Up to 1 in 4 pregnant people have some. It doesn't always mean something is wrong, and many go on to have a healthy pregnancy.
+Spotting or bleeding in the first 3 months of pregnancy is common. It happens for up to 1 in 4 pregnant people. It doesn't always mean something is wrong, and many go on to have a healthy pregnancy.
 
-Always tell your midwife about any bleeding, so we can work out what's going on.
+Always tell your midwife about any bleeding, so we can work out what's going on and make a plan to support you.
+
+If you are bleeding in pregnancy, we may recommend an ultrasound. It can show whether the pregnancy is growing in the uterus, and can help confirm a miscarriage or rule out an ectopic pregnancy.
 
 ## Common causes
 
 - Implantation, when the pregnancy settles into the uterus
-- Changes to the cervix, which can bleed a little after sex or an internal exam
+- Changes to the cervix, which can bleed a little after sex or due to constipation
 - An infection
 - A miscarriage, or a pregnancy outside the uterus (ectopic pregnancy)
 
@@ -74,7 +76,7 @@ An ectopic pregnancy grows outside the uterus, usually in a fallopian tube. It c
 
 ## Support after a loss
 
-Losing a pregnancy, at any stage, can bring grief, guilt, numbness or relief. All of these are normal. Partners grieve too. You don't have to go through it alone. Talk to us, or reach out to the supports below. You can also read [Your mental health](/mental-health/), or call HealthLink BC at [8-1-1](tel:811) any time.
+Losing a pregnancy, at any stage, can bring grief, guilt, numbness or relief. All of these feelings are normal and valid. Partners grieve too. You don't have to go through it alone. Talk to us, or reach out to the supports below. You can also read [Your mental health](/mental-health/), or call HealthLink BC at [8-1-1](tel:811) any time.
 
 ## When to call your midwife
 
@@ -94,4 +96,4 @@ Call your midwife if:
 - you have any bleeding or spotting, even if it stops
 - you have new cramps
 - your blood type is Rh negative and you have any bleeding
-- you have questions or feel unsure
+- you have questions, feel unsure, or need support
