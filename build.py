@@ -311,6 +311,17 @@ def main():
     sw = sw.replace("__VERSION__", version).replace("__URLS__", json.dumps(pages + assets, indent=2))
     write("sw.js", sw)
 
+    # Every link to a page on this site must point at a page that exists
+    broken = set()
+    for html in OUT.rglob("*.html"):
+        for href in re.findall(r'(?:href|src)="(/[^"#?]*)', html.read_text(encoding="utf-8")):
+            target = OUT / href.lstrip("/")
+            if not (target.is_file() or (target / "index.html").is_file()):
+                broken.add(f"{html.relative_to(OUT).as_posix()}: link to '{href}' goes nowhere")
+    if broken:
+        print("Build failed:", *sorted(broken), sep="\n  ", file=sys.stderr)
+        sys.exit(1)
+
     for w in warnings:
         print("note:", w)
     print(f"Built {len(pages)} pages into _site/ (version {version})")

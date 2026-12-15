@@ -55,5 +55,5 @@ source_version: 1   # bump when English content changes; translations compare ag
 - Test at 375px wide before calling anything done.
 - Teal brand colour, large tap targets, body text 16px minimum.
 - The repo lives on Forgejo at git.floppy.men (remote "origin", HTTPS). Forgejo will push-mirror main to GitHub later, and GitHub Pages serves the site. Never push to GitHub directly.
-- Actions are disabled on Forgejo. `.github/workflows/pages.yml` only runs on GitHub.
+- Forgejo Actions runs a build check only (`.forgejo/workflows/check.yml`), which publishes nothing. Because that folder exists, Forgejo ignores `.github/workflows`, so `pages.yml` only runs on GitHub.
 - Live site: https://learn.vernonmidwifery.com. The custom domain is configured in the GitHub repo's Pages settings, not in a file. Deploys come from GitHub Actions, which ignore CNAME files, so don't add one.
