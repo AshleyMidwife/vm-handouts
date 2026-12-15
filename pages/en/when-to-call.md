@@ -37,7 +37,7 @@ Page your midwife if:
 - you have pain on one side of your belly, or new pain in the tip of your shoulder, in early pregnancy
 - you feel dizzy or light-headed
 - you have a fever of 38°C (100.4°F) or higher, or bad-smelling discharge
-- you think you have the flu. Call early, so antiviral medicine can help.
+- you think you have the flu
 - you can't keep anything down for 24 hours, or your pee is very dark
 - it burns or hurts when you pee, or you have pain in your lower back
 - you are not coping, or you are worried about yourself or your baby

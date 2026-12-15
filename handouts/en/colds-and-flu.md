@@ -26,7 +26,7 @@ The flu can be more serious in pregnancy. The flu shot is free, safe in any trim
 
 Flu often starts suddenly, with fever, aches, chills and feeling very tired.
 
-- **Call your midwife early.** Antiviral medicine can help pregnant people with the flu. It works best in the first 48 hours.
+- **Let your midwife know** if you think you have the flu, so we can check on you and your baby.
 - Stay home and sleep as much as you can.
 - Keep drinking fluids, even in small sips.
 - Acetaminophen (Tylenol) is safe for fever, headache and aches. Follow the package directions.
@@ -47,7 +47,7 @@ Flu often starts suddenly, with fever, aches, chills and feeling very tired.
 
 Call your midwife if:
 
-- you think you have the flu (call early, so antiviral medicine can help)
+- you think you have the flu
 - you are worried about your baby's movements
 - vomiting or diarrhea is severe or doesn't stop
 - you can't keep anything down for 24 hours
